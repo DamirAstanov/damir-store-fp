@@ -6,6 +6,7 @@ from config import Config
 
 from app.db import close_db
 
+from app.routes.catalog import bp as catalog_bp
 
 def create_app(test_config=None):
     """Create and configure a Flask application instance.
@@ -23,5 +24,6 @@ def create_app(test_config=None):
         raise RuntimeError("SECRET_KEY is not set. Add it to the .env file.")
 
     app.teardown_appcontext(close_db)
+    app.register_blueprint(catalog_bp)
 
     return app
