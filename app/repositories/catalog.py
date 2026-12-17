@@ -28,3 +28,23 @@ def get_random_products(limit=4):
         """,
         (limit,)
     ).fetchall()
+
+def get_categories(pet_type):
+    db = get_db()
+
+    return db.execute(
+        """
+        SELECT DISTINCT
+            c.id,
+            c.name,
+            c.image_url
+        FROM categories AS c
+        JOIN products AS p
+            ON p.category_id = c.id
+        WHERE c.is_active = 1
+            AND p.is_active = 1
+            AND p.pet_type IN (?, 'both')
+        ORDER BY c.name
+        """,
+        (pet_type,)
+    ).fetchall()

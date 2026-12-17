@@ -155,3 +155,40 @@ header .btn:not(.btn-brand):hover {
 .about-hero {
     background: var(--brand-secondary);
 }
+
+/* Catalog */
+
+.pet-selector {
+    background: var(--brand-secondary);
+    color: var(--brand-text);
+    border: 2px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.pet-selector:hover,
+.pet-selector[aria-expanded="true"] {
+    border-color: var(--brand-accent);
+}
+
+.pet-image {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.pet-chevron {
+    transition: transform 0.2s ease;
+}
+
+.pet-selector[aria-expanded="true"] .pet-chevron {
+    transform: rotate(180deg);
+}
+
+.category-image {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+}
+
+.category-image:hover {
+    transform: scale(1.04);
+}
