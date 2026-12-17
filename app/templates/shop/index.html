@@ -4,8 +4,46 @@
 
 {% block main %}
 
-    <div class="container py-5 text-center">
-        <h1>Welcome to DamirStore</h1>
-    </div>
+    <!-- HERO SECTION -->
+<section class="hero-section position-relative d-flex align-items-center overflow-hidden text-white">
 
+    <!-- Background image -->
+    <img src="{{ url_for('static', filename='images/hero.jpg') }}"
+         class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+         alt=""
+         fetchpriority="high">
+
+    <!-- Gradient overlay -->
+    <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+
+    <!-- Hero content -->
+    <div class="container position-relative py-5">
+
+        <div class="col-lg-6 col-md-8">
+
+            <p class="small fw-semibold text-uppercase mb-3">
+                Good things for pets
+            </p>
+
+            <h1 class="display-2 fw-bold mb-4">
+                Happy pets.<br>
+                Happy life.
+            </h1>
+
+            <p class="lead mb-4">
+                Everything your best friend deserves.
+            </p>
+
+            <a href="/catalog"
+               class="btn btn-brand btn-lg px-4 py-3">
+
+                Shop now
+                <i class="bi bi-arrow-right ms-2"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+</section>
 {% endblock %}

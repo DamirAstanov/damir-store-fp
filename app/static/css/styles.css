@@ -86,3 +86,39 @@ header .btn:not(.btn-brand):hover {
     color: white;
     text-decoration: underline;
 }
+
+/* Hero section */
+
+.hero-section {
+    min-height: clamp(480px, 70vh, 760px);
+    background: var(--brand-text);
+}
+
+.hero-section img {
+    object-position: center;
+}
+
+.hero-overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.75),
+        rgba(0, 0, 0, 0.35) 55%,
+        rgba(0, 0, 0, 0.05)
+    );
+}
+
+@media (max-width: 767.98px) {
+    .hero-section {
+        min-height: 550px;
+        align-items: flex-end !important;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.85),
+            rgba(0, 0, 0, 0.35) 65%,
+            transparent
+        );
+    }
+}
