@@ -126,8 +126,9 @@ header .btn:not(.btn-brand):hover {
 /* Product card */
 
 .product-image {
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: #FFFFFF;
     transition: transform 0.25s ease;
 }
 

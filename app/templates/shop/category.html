@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block main %}
+
+<section class="container py-5">
+    
+    <!-- Category heading -->
+    <div class="mb-5">
+
+        <p class="text-secondary mb-1">
+            {{ "Dogs" if pet_type == "dog" else "Cats" }}
+        </p>
+
+        <h1 class="display-4 fw-bold">
+            {{ category.name }}
+        </h1>
+
+        {% if category.description %}
+            <p class="lead text-secondary">
+                {{ category.description }}
+            </p>
+        {% endif %}
+
+        <p class="text-secondary">
+            {{ products|length }} products
+        </p>
+
+    </div>
+
+    <!-- Products -->
+    {% if products %}
+
+        <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4">
+
+            {% for product in products %}
+
+                <div class="col">
+
+                    {% include "components/product_card.html" %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p class="text-secondary">
+            No products available in this category.
+        </p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

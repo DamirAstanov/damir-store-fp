@@ -48,3 +48,45 @@ def get_categories(pet_type):
         """,
         (pet_type,)
     ).fetchall()
+
+def get_category(category_id):
+    db = get_db()
+
+    return db.execute(
+        """
+        SELECT id, name, description
+        FROM categories
+        WHERE id = ?
+            AND is_active = 1
+        """,
+        (category_id,)
+    ).fetchone()
+
+def get_products_by_category(category_id, pet_type):
+    db = get_db()
+
+    return db.execute(
+        """
+        SELECT
+            p.id,
+            p.name,
+            p.price,
+            c.name AS category_name,
+            (
+                SELECT image_url
+                FROM product_images
+                WHERE product_id = p.id
+                ORDER BY position
+                LIMIT 1
+            ) AS image_url
+        FROM products AS p
+        JOIN categories AS c
+            ON p.category_id = c.id
+        WHERE p.category_id = ?
+            AND p.pet_type IN (?, 'both')
+            AND p.is_active = 1
+            AND c.is_active = 1
+        ORDER BY p.name
+        """,
+        (category_id, pet_type)
+    ).fetchall()
