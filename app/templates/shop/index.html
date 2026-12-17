@@ -1,11 +1,88 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>DamirStore</title>
-</head>
-<body>
-    <h1>DamirStore</h1>
-</body>
-</html>
+{% extends "layout.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block main %}
+
+    <!-- HERO SECTION -->
+<section class="hero-section position-relative d-flex align-items-center overflow-hidden text-white">
+
+    <!-- Background image -->
+    <img src="{{ url_for('static', filename='images/hero.jpg') }}"
+         class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+         alt=""
+         fetchpriority="high">
+
+    <!-- Gradient overlay -->
+    <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+
+    <!-- Hero content -->
+    <div class="container position-relative py-5">
+
+        <div class="col-lg-6 col-md-8">
+
+            <p class="small fw-semibold text-uppercase mb-3">
+                Good things for pets
+            </p>
+
+            <h1 class="display-2 fw-bold mb-4">
+                Happy pets.<br>
+                Happy life.
+            </h1>
+
+            <p class="lead mb-4">
+                Everything your best friend deserves.
+            </p>
+
+            <a href="/catalog"
+               class="btn btn-brand btn-lg px-4 py-3">
+
+                Shop now
+                <i class="bi bi-arrow-right ms-2"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+</section>
+<!-- OUR PRODUCTS -->
+<section class="container py-5">
+
+    <h2 class="display-5 fw-bold text-center mb-5">
+        Our Products
+    </h2>
+
+    {% if products %}
+
+        <div class="row row-cols-2 row-cols-md-4 g-3 g-lg-4">
+
+            {% for product in products[:4] %}
+
+                <div class="col {% if loop.index > 2 %}d-none d-md-block{% endif %}">
+
+                    {% include "components/product_card.html" %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p class="text-center text-secondary">
+            No products available.
+        </p>
+
+    {% endif %}
+
+    <div class="text-center mt-5">
+        <a href="/catalog" class="btn btn-outline-brand btn-lg px-4">
+            View all products
+            <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+    </div>
+
+</section>
+{% endblock %}

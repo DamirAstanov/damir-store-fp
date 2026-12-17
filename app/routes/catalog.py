@@ -1,9 +1,20 @@
 """Product catalog, category and product page routes."""
 from flask import Blueprint, render_template
+from app.repositories.catalog import get_random_products
 
 bp = Blueprint("catalog", __name__)
 
 @bp.get("/")
 def index():
-    """Show the store home page."""
-    return render_template("shop/index.html")
+    products = get_random_products()
+
+    return render_template(
+        "shop/index.html",
+        products=products
+    )
+
+@bp.get("/about")
+def about():
+    return render_template(
+        "shop/about.html"
+     )
