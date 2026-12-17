@@ -4,6 +4,8 @@ from flask import Flask
 
 from config import Config
 
+from app.db import close_db
+
 
 def create_app(test_config=None):
     """Create and configure a Flask application instance.
@@ -19,5 +21,7 @@ def create_app(test_config=None):
     # Checked after the override so that tests can supply their own key.
     if not app.config["SECRET_KEY"]:
         raise RuntimeError("SECRET_KEY is not set. Add it to the .env file.")
+
+    app.teardown_appcontext(close_db)
 
     return app
