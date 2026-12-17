@@ -1,0 +1,50 @@
+<article class="d-flex flex-column h-100">
+
+    <!-- Product image -->
+    <a href="/products/{{ product.id }}"
+       class="d-block overflow-hidden rounded-4">
+
+        {% if product.image_url %}
+
+            <img src="{{ url_for('static', filename=product.image_url) }}"
+                 class="product-image w-100"
+                 alt="{{ product.name }}"
+                 loading="lazy">
+
+        {% else %}
+
+            <div class="product-image bg-body-secondary d-flex align-items-center justify-content-center">
+                <i class="bi bi-image fs-1"></i>
+            </div>
+
+        {% endif %}
+
+    </a>
+
+    <!-- Price -->
+    <p class="fs-4 fw-bold mt-3 mb-1">
+        ${{ "%.2f"|format(product.price / 100) }}
+    </p>
+
+    <!-- Product name -->
+    <a href="/products/{{ product.id }}"
+       class="product-name fw-medium mb-1">
+
+        {{ product.name }}
+
+    </a>
+
+    <!-- Category -->
+    <p class="text-secondary small mb-3">
+        {{ product.category_name }}
+    </p>
+
+    <!-- View product -->
+    <a href="/products/{{ product.id }}"
+       class="btn btn-brand w-100 mt-auto">
+
+        View product
+
+    </a>
+
+</article>

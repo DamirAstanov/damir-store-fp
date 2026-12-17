@@ -46,4 +46,43 @@
 
     </div>
 </section>
+<!-- OUR PRODUCTS -->
+<section class="container py-5">
+
+    <h2 class="display-5 fw-bold text-center mb-5">
+        Our Products
+    </h2>
+
+    {% if products %}
+
+        <div class="row row-cols-2 row-cols-md-4 g-3 g-lg-4">
+
+            {% for product in products[:4] %}
+
+                <div class="col {% if loop.index > 2 %}d-none d-md-block{% endif %}">
+
+                    {% include "components/product_card.html" %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p class="text-center text-secondary">
+            No products available.
+        </p>
+
+    {% endif %}
+
+    <div class="text-center mt-5">
+        <a href="/catalog" class="btn btn-outline-brand btn-lg px-4">
+            View all products
+            <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+    </div>
+
+</section>
 {% endblock %}
