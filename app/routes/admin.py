@@ -1,0 +1,1 @@
+"""Administration panel routes."""

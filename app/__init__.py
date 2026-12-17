@@ -1,0 +1,23 @@
+"""Application package with the create_app application factory."""
+
+from flask import Flask
+
+from config import Config
+
+
+def create_app(test_config=None):
+    """Create and configure a Flask application instance.
+
+    test_config is an optional dictionary that overrides default settings.
+    """
+    app = Flask(__name__)
+    app.config.from_object(Config)
+
+    if test_config is not None:
+        app.config.update(test_config)
+
+    # Checked after the override so that tests can supply their own key.
+    if not app.config["SECRET_KEY"]:
+        raise RuntimeError("SECRET_KEY is not set. Add it to the .env file.")
+
+    return app
