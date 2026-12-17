@@ -149,3 +149,9 @@ header .btn:not(.btn-brand):hover {
     --bs-btn-hover-bg: var(--brand-accent);
     --bs-btn-hover-border-color: var(--brand-accent);
 }
+
+/* About Us */
+
+.about-hero {
+    background: var(--brand-secondary);
+}

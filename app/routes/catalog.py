@@ -12,3 +12,9 @@ def index():
         "shop/index.html",
         products=products
     )
+
+@bp.get("/about")
+def about():
+    return render_template(
+        "shop/about.html"
+     )
