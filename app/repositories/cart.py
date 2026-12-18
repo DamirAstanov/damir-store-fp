@@ -117,3 +117,11 @@ def remove_item(customer_id, product_id):
     )
 
     return cursor.rowcount
+
+
+def clear_cart(customer_id):
+    """Remove every item from the customer's cart, after an order is placed."""
+    get_db().execute(
+        "DELETE FROM cart_items WHERE customer_id = ?",
+        (customer_id,)
+    )

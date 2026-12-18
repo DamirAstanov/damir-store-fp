@@ -30,6 +30,27 @@ def list_addresses(customer_id):
     ).fetchall()
 
 
+def get_address(address_id, customer_id):
+    """Return one address of the customer, or None if it is missing or not theirs."""
+    return get_db().execute(
+        """
+        SELECT
+            id,
+            label,
+            country,
+            city,
+            street,
+            building,
+            apartment,
+            postal_code
+        FROM addresses
+        WHERE id = ?
+            AND customer_id = ?
+        """,
+        (address_id, customer_id)
+    ).fetchone()
+
+
 def insert_address(customer_id, address):
     """Insert an address for a customer and return the new id."""
     cursor = get_db().execute(

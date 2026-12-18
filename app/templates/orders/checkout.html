@@ -1,0 +1,129 @@
+{% extends "layout.html" %}
+{% from "components/forms.html" import csrf_field %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block main %}
+{% set can_order = checkout.addresses and not checkout.problems and checkout.enough_balance %}
+{% set first_address = checkout.addresses[0].id|string if checkout.addresses else "" %}
+{% set chosen_address = selected_address or first_address %}
+
+<section class="container shop-section">
+
+    <div class="section-heading">
+        <h1>Checkout</h1>
+    </div>
+
+    {% if error %}
+        <div class="alert alert-danger" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form action="{{ url_for('orders.place_order') }}" method="POST" class="row g-4 align-items-start">
+        {{ csrf_field() }}
+
+        <div class="col-lg-7 d-grid gap-4">
+
+            <!-- 1. Delivery address -->
+            <fieldset class="form-card">
+                <legend class="h4 mb-3">1. Delivery address</legend>
+
+                {% if checkout.addresses %}
+                    <div class="d-grid gap-2">
+                        {% for address in checkout.addresses %}
+                            <label class="choice-card">
+                                <input type="radio" name="address_id" value="{{ address.id }}"
+                                       class="form-check-input" required
+                                       {% if address.id|string == chosen_address|string %}checked{% endif %}>
+                                <span>
+                                    <span class="fw-semibold d-block">{{ address.label }}</span>
+                                    <span class="small text-secondary">
+                                        {{ address.street }} {{ address.building }}{% if address.apartment %}, apt. {{ address.apartment }}{% endif %},
+                                        {% if address.postal_code %}{{ address.postal_code }} {% endif %}{{ address.city }}, {{ address.country }}
+                                    </span>
+                                </span>
+                            </label>
+                        {% endfor %}
+                    </div>
+
+                    <p class="small text-secondary mt-3 mb-0">
+                        Recipient: {{ g.customer.name }} {{ g.customer.surname }}, {{ g.customer.phone }}.
+                    </p>
+                {% else %}
+                    <p class="mb-3">You have no saved addresses yet.</p>
+                {% endif %}
+
+                <a href="{{ url_for('account.addresses') }}" class="text-link d-inline-block mt-3">
+                    {{ 'Manage addresses' if checkout.addresses else 'Add a delivery address' }}
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </fieldset>
+
+            <!-- 2. Payment -->
+            <fieldset class="form-card">
+                <legend class="h4 mb-3">2. Payment</legend>
+
+                {% for method, label in checkout.payment_methods.items() %}
+                    <label class="choice-card">
+                        <input type="radio" name="payment_method" value="{{ method }}"
+                               class="form-check-input" required {% if loop.first %}checked{% endif %}>
+                        <span class="flex-grow-1">
+                            <span class="fw-semibold d-block">
+                                <i class="bi bi-wallet2 me-1" aria-hidden="true"></i> {{ label }}
+                            </span>
+                            <span class="small text-secondary">Balance: {{ checkout.balance|cents }}</span>
+                        </span>
+                    </label>
+                {% endfor %}
+
+                {% if not checkout.enough_balance %}
+                    <div class="alert alert-warning small mt-3 mb-0">
+                        Your balance is {{ (checkout.total - checkout.balance)|cents }} short.
+                        <a href="{{ url_for('wallet.index') }}" class="alert-link">Top up DamirBank</a>
+                    </div>
+                {% endif %}
+            </fieldset>
+
+        </div>
+
+        <!-- Order summary -->
+        <div class="col-lg-5">
+            <div class="form-card">
+                <h2 class="h4 mb-3">Order summary</h2>
+
+                <ul class="list-unstyled mb-0">
+                    {% for item in checkout.lines %}
+                        <li class="summary-row">
+                            <span>
+                                {{ item.name }}
+                                <span class="text-secondary">× {{ item.quantity }}</span>
+                            </span>
+                            <span class="fw-semibold">{{ item.line_total|cents }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+
+                {% if checkout.problems %}
+                    <div class="alert alert-warning small mt-3 mb-0">
+                        {% for problem in checkout.problems %}
+                            <p class="mb-1">{{ problem }}</p>
+                        {% endfor %}
+                        Update your cart to continue.
+                    </div>
+                {% endif %}
+
+                <div class="d-flex justify-content-between fw-bold fs-5 border-top pt-3 mt-3">
+                    <span>Total</span>
+                    <span>{{ checkout.total|cents }}</span>
+                </div>
+
+                <button type="submit" class="btn btn-brand w-100 mt-3" {% if not can_order %}disabled{% endif %}>
+                    Place order and pay {{ checkout.total|cents }}
+                </button>
+            </div>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

@@ -9,6 +9,7 @@ const cartEmpty = document.querySelector("#cart-empty");
 const cartError = document.querySelector("#cart-error");
 const cartSubtotal = document.querySelector("#cart-subtotal");
 const cartCount = document.querySelector("#cart-count");
+const checkoutLink = document.querySelector("#cart-checkout");
 const itemTemplate = document.querySelector("#cart-item-template");
 
 
@@ -71,6 +72,11 @@ function showError(message) {
 function renderCart(cart) {
     cartCount.textContent = cart.count;
     cartSubtotal.textContent = cart.subtotal_display;
+
+    // The checkout page checks the cart again; this only hides a useless link.
+    const canCheckout = cart.subtotal > 0;
+    checkoutLink.classList.toggle("disabled", !canCheckout);
+    checkoutLink.setAttribute("aria-disabled", String(!canCheckout));
     // d-none, not the hidden attribute: Bootstrap's d-flex on this block
     // uses !important and would keep it visible.
     cartEmpty.classList.toggle("d-none", cart.items.length > 0);

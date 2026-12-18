@@ -11,6 +11,7 @@ from app.routes.account import bp as account_bp
 from app.routes.auth import bp as auth_bp
 from app.routes.cart import bp as cart_bp
 from app.routes.catalog import bp as catalog_bp
+from app.routes.orders import bp as orders_bp
 from app.routes.wallet import bp as wallet_bp
 
 def create_app(test_config=None):
@@ -41,5 +42,6 @@ def create_app(test_config=None):
     app.register_blueprint(account_bp)
     app.register_blueprint(cart_bp)
     app.register_blueprint(wallet_bp)
+    app.register_blueprint(orders_bp)
 
     return app

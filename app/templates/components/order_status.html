@@ -1,0 +1,15 @@
+{# Order status badge.
+   AI assistance (CS50x): written with Claude (Anthropic), reviewed by the developer. #}
+
+{% macro status_badge(status) %}
+    {% set icons = {
+        "processing": "bi-hourglass-split",
+        "shipped": "bi-truck",
+        "delivered": "bi-check-circle",
+        "cancelled": "bi-x-circle",
+    } %}
+    <span class="status-badge status-{{ status }}">
+        <i class="bi {{ icons.get(status, 'bi-circle') }}" aria-hidden="true"></i>
+        {{ status|capitalize }}
+    </span>
+{% endmacro %}

@@ -162,7 +162,7 @@
                     </a>
                 {% endif %}
 
-                <a href="/orders">
+                <a href="{{ url_for('orders.index') }}">
                     <i class="bi bi-box-seam me-2"></i>
                     My Orders
                 </a>
@@ -247,9 +247,11 @@
                         <span id="cart-subtotal" aria-live="polite">$0.00</span>
                     </div>
 
-                    <button class="btn btn-brand w-100 mt-3 py-2" disabled>
+                    <!-- Enabled by static/js/cart.js when the cart has items to buy. -->
+                    <a href="{{ url_for('orders.checkout') }}" id="cart-checkout"
+                       class="btn btn-brand w-100 mt-3 py-2 disabled" aria-disabled="true">
                         Checkout
-                    </button>
+                    </a>
 
                 </div>
 
@@ -341,7 +343,7 @@
 
                     <nav class="d-flex flex-column gap-2 small">
                         <a href="{{ url_for('account.index') }}">My Account</a>
-                        <a href="/orders">My Orders</a>
+                        <a href="{{ url_for('orders.index') }}">My Orders</a>
                         <a href="{{ url_for('wallet.index') }}">DamirBank</a>
 
                         <button type="button"

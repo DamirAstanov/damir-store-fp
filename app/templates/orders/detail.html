@@ -1,0 +1,84 @@
+{% extends "layout.html" %}
+{% from "components/order_status.html" import status_badge %}
+
+{% block title %}Order #{{ order.id }}{% endblock %}
+
+{% block main %}
+
+<section class="container shop-section">
+
+    <nav class="category-path" aria-label="Breadcrumb">
+        <a href="{{ url_for('orders.index') }}">My orders</a>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        <span aria-current="page">Order #{{ order.id }}</span>
+    </nav>
+
+    <div class="section-heading flex-wrap">
+        <div>
+            <h1>Order #{{ order.id }}</h1>
+            <p class="section-description">Placed on {{ order.created_at|date }}</p>
+        </div>
+        {{ status_badge(order.status) }}
+    </div>
+
+    <div class="row g-4 align-items-start">
+
+        <!-- Items: the copy saved when the order was placed -->
+        <div class="col-lg-7">
+            <div class="form-card">
+                <h2 class="h4 mb-3">Items</h2>
+
+                <ul class="list-unstyled mb-0">
+                    {% for item in items %}
+                        <li class="order-item">
+                            <span class="cart-item-photo">
+                                {% if item.image_url %}
+                                    <img src="{{ url_for('static', filename=item.image_url) }}" alt="" loading="lazy">
+                                {% endif %}
+                            </span>
+                            <span>
+                                <span class="fw-semibold d-block">{{ item.product_name }}</span>
+                                <span class="small text-secondary">
+                                    {{ item.unit_price|cents }} × {{ item.quantity }} · SKU {{ item.product_sku }}
+                                </span>
+                            </span>
+                            <span class="fw-bold">{{ item.line_total|cents }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+
+                <div class="d-flex justify-content-between fw-bold fs-5 border-top pt-3 mt-2">
+                    <span>Total</span>
+                    <span>{{ order.total_amount|cents }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5 d-grid gap-4">
+
+            <div class="form-card">
+                <h2 class="h5 mb-3">Delivery</h2>
+                <p class="fw-semibold mb-1">{{ order.recipient_name }}</p>
+                <p class="text-secondary mb-2">{{ order.recipient_phone }}</p>
+                {# white-space: pre-line shows the line breaks stored in the address. #}
+                <p class="mb-0 address-text">{{ order.shipping_address }}</p>
+            </div>
+
+            <div class="form-card">
+                <h2 class="h5 mb-3">Payment</h2>
+                <p class="mb-1">
+                    <i class="bi bi-wallet2 me-1" aria-hidden="true"></i>
+                    {{ payment_methods.get(order.payment_method, order.payment_method) }}
+                </p>
+                <p class="small text-secondary mb-0">
+                    {{ order.total_amount|cents }} · {{ order.payment_status|capitalize }}
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
