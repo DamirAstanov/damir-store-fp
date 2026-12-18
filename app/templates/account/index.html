@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+{% from "components/forms.html" import csrf_field %}
+
+{% block title %}My account{% endblock %}
+
+{% block main %}
+{% set customer = g.customer %}
+
+<section class="container shop-section">
+
+    <div class="section-heading flex-wrap">
+        <div>
+            <p class="eyebrow mb-2">My account</p>
+            <h1>Hello, {{ customer.name }}</h1>
+        </div>
+
+        <form action="{{ url_for('auth.logout') }}" method="POST">
+            {{ csrf_field() }}
+            <button type="submit" class="btn btn-outline-brand">
+                <i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>
+                Log out
+            </button>
+        </form>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Profile -->
+        <div class="col-lg-7">
+            <div class="form-card h-100">
+                <h2 class="h4 mb-4">Profile</h2>
+
+                <dl class="profile-list mb-0">
+                    <dt>Name</dt>
+                    <dd>{{ customer.name }} {{ customer.surname }}</dd>
+
+                    <dt>Login</dt>
+                    <dd>{{ customer.login }}</dd>
+
+                    <dt>Email</dt>
+                    <dd>{{ customer.email }}</dd>
+
+                    <dt>Phone</dt>
+                    <dd>{{ customer.phone }}</dd>
+
+                    <dt>Date of birth</dt>
+                    <dd>{{ customer.birth_date|date }}</dd>
+
+                    <dt>Member since</dt>
+                    <dd>{{ customer.created_at|date }}</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="col-lg-5 d-grid gap-4">
+
+            <!-- DamirBank -->
+            <div class="form-card balance-card">
+                <p class="eyebrow mb-2">
+                    <i class="bi bi-wallet2 me-1" aria-hidden="true"></i> DamirBank
+                </p>
+                <p class="balance-amount mb-1">{{ customer.balance|cents }}</p>
+                <p class="text-secondary small mb-0">Current balance</p>
+            </div>
+
+            <!-- Addresses -->
+            <div class="form-card">
+                <h2 class="h4 mb-2">Delivery addresses</h2>
+                <p class="text-secondary mb-3">Save addresses to use them at checkout.</p>
+                <a href="{{ url_for('account.addresses') }}" class="text-link">
+                    Manage addresses <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

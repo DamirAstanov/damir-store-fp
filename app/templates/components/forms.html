@@ -1,0 +1,36 @@
+{# Form macros shared by the auth and account pages.
+   AI assistance (CS50x): written with Claude (Anthropic), reviewed by the developer. #}
+
+{% macro csrf_field() %}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% endmacro %}
+
+
+{% macro input(name, label, value="", errors={}, type="text", id_prefix="",
+               required=true, autocomplete=none, maxlength=none, hint=none) %}
+    {% set field_id = id_prefix ~ name %}
+    {% set error = errors.get(name) %}
+
+    <div>
+        <label for="{{ field_id }}" class="form-label fw-medium">
+            {{ label }}
+            {% if not required %}<span class="text-secondary fw-normal">(optional)</span>{% endif %}
+        </label>
+
+        <input type="{{ type }}"
+               id="{{ field_id }}"
+               name="{{ name }}"
+               value="{{ value or '' }}"
+               class="form-control{% if error %} is-invalid{% endif %}"
+               {% if required %}required{% endif %}
+               {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+               {% if maxlength %}maxlength="{{ maxlength }}"{% endif %}
+               {% if error or hint %}aria-describedby="{{ field_id }}-note"{% endif %}>
+
+        {% if error %}
+            <div id="{{ field_id }}-note" class="invalid-feedback">{{ error }}</div>
+        {% elif hint %}
+            <div id="{{ field_id }}-note" class="form-text">{{ hint }}</div>
+        {% endif %}
+    </div>
+{% endmacro %}

@@ -786,3 +786,64 @@ p.hero-label {
     object-fit: contain;
     background: #FFFFFF;
 }
+
+/* Forms and customer account */
+
+.form-card {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.auth-card {
+    max-width: 480px;
+    margin-inline: auto;
+}
+
+.auth-card-wide {
+    max-width: 720px;
+}
+
+.form-control:focus {
+    border-color: var(--brand-accent);
+    box-shadow: 0 0 0 3px var(--brand-secondary);
+}
+
+.profile-list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .75rem 1.5rem;
+}
+
+.profile-list dt {
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.profile-list dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.balance-card {
+    background: var(--brand-secondary);
+    border-color: transparent;
+}
+
+.balance-amount {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -.03em;
+}
+
+@media (max-width: 575.98px) {
+    .profile-list {
+        grid-template-columns: 1fr;
+        gap: .15rem;
+    }
+
+    .profile-list dd {
+        margin-bottom: .75rem;
+    }
+}

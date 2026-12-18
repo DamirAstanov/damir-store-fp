@@ -27,3 +27,12 @@ if (petTabs) {
         history.replaceState(history.state, "", "#" + pet);
     });
 }
+
+// Ask before submitting forms that cannot be undone, such as deleting an address.
+document.querySelectorAll("form[data-confirm]").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+        if (!confirm(form.dataset.confirm)) {
+            event.preventDefault();
+        }
+    });
+});

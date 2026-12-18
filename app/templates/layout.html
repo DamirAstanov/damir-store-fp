@@ -73,8 +73,9 @@
                     <i class="bi bi-search" aria-hidden="true"></i>
                 </button>
 
-                <a href="/account" class="icon-button" aria-label="My account">
-                    <i class="bi bi-person fs-4" aria-hidden="true"></i>
+                <a href="{{ url_for('account.index') }}" class="icon-button"
+                   aria-label="{{ 'My account' if g.customer else 'Log in' }}">
+                    <i class="bi bi-person{% if g.customer %}-check{% endif %} fs-4" aria-hidden="true"></i>
                 </a>
 
                 <button class="icon-button position-relative" type="button"
@@ -139,10 +140,22 @@
 
                 <hr>
 
-                <a href="/account">
-                    <i class="bi bi-person me-2"></i>
-                    My Account
-                </a>
+                {% if g.customer %}
+                    <a href="{{ url_for('account.index') }}">
+                        <i class="bi bi-person me-2"></i>
+                        My Account
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>
+                        Log in
+                    </a>
+
+                    <a href="{{ url_for('auth.register') }}">
+                        <i class="bi bi-person-plus me-2"></i>
+                        Create account
+                    </a>
+                {% endif %}
 
                 <a href="/orders">
                     <i class="bi bi-box-seam me-2"></i>
@@ -163,6 +176,20 @@
 
     <!-- MAIN CONTENT -->
     <main id="main" class="flex-grow-1" tabindex="-1">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="container pt-4 d-grid gap-2">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category if category in ('success', 'info', 'warning', 'danger') else 'info' }} alert-dismissible fade show mb-0"
+                             role="{{ 'alert' if category == 'danger' else 'status' }}">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
 
         {% block main %}
         {% endblock %}
@@ -252,7 +279,7 @@
                     <h2 class="fs-6 fw-bold mb-3">Customer Account</h2>
 
                     <nav class="d-flex flex-column gap-2 small">
-                        <a href="/account">My Account</a>
+                        <a href="{{ url_for('account.index') }}">My Account</a>
                         <a href="/orders">My Orders</a>
                         <a href="/wallet">DamirBank</a>
 

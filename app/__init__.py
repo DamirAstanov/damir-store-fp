@@ -5,7 +5,10 @@ from flask import Flask
 from config import Config
 
 from app.db import close_db
+from app.helpers import check_csrf, csrf_token, format_cents, format_date
 
+from app.routes.account import bp as account_bp
+from app.routes.auth import bp as auth_bp
 from app.routes.catalog import bp as catalog_bp
 
 def create_app(test_config=None):
@@ -24,6 +27,15 @@ def create_app(test_config=None):
         raise RuntimeError("SECRET_KEY is not set. Add it to the .env file.")
 
     app.teardown_appcontext(close_db)
+
+    # Every POST request must carry the session's CSRF token.
+    app.before_request(check_csrf)
+    app.add_template_global(csrf_token)
+    app.add_template_filter(format_date, "date")
+    app.add_template_filter(format_cents, "cents")
+
     app.register_blueprint(catalog_bp)
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(account_bp)
 
     return app

@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% from "components/forms.html" import csrf_field, input %}
+
+{% block title %}Log in{% endblock %}
+
+{% block main %}
+
+<section class="container shop-section">
+    <div class="form-card auth-card">
+
+        <h1 class="h2 mb-2">Log in</h1>
+        <p class="section-description mb-4">Welcome back to DamirStore.</p>
+
+        <form action="{{ url_for('auth.login') }}" method="POST" class="d-grid gap-3">
+            {{ csrf_field() }}
+
+            {% if next_url %}
+                <input type="hidden" name="next" value="{{ next_url }}">
+            {% endif %}
+
+            {{ input("identifier", "Login or email", identifier,
+                     autocomplete="username", maxlength=254) }}
+
+            {{ input("password", "Password", type="password",
+                     autocomplete="current-password") }}
+
+            <button type="submit" class="btn btn-brand mt-2">Log in</button>
+        </form>
+
+        <p class="text-center mt-4 mb-0">
+            New to DamirStore?
+            <a href="{{ url_for('auth.register') }}" class="text-link">Create an account</a>
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}

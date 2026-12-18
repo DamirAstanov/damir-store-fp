@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+{% from "components/forms.html" import csrf_field, input %}
+
+{% block title %}Create an account{% endblock %}
+
+{% block main %}
+
+<section class="container shop-section">
+    <div class="form-card auth-card auth-card-wide">
+
+        <h1 class="h2 mb-2">Create an account</h1>
+        <p class="section-description mb-4">
+            Save delivery addresses, pay with DamirBank and track your orders.
+        </p>
+
+        <form action="{{ url_for('auth.register') }}" method="POST" class="row g-3">
+            {{ csrf_field() }}
+
+            <div class="col-sm-6">
+                {{ input("name", "First name", values.name, errors,
+                         autocomplete="given-name", maxlength=50) }}
+            </div>
+
+            <div class="col-sm-6">
+                {{ input("surname", "Last name", values.surname, errors,
+                         autocomplete="family-name", maxlength=50) }}
+            </div>
+
+            <div class="col-sm-6">
+                {{ input("birth_date", "Date of birth", values.birth_date, errors,
+                         type="date", autocomplete="bday") }}
+            </div>
+
+            <div class="col-sm-6">
+                {{ input("phone", "Phone", values.phone, errors,
+                         type="tel", autocomplete="tel", maxlength=30,
+                         hint="For example, +1 555 123 4567.") }}
+            </div>
+
+            <div class="col-sm-6">
+                {{ input("login", "Login", values.login, errors,
+                         autocomplete="username", maxlength=30,
+                         hint="Letters, digits, dots or underscores.") }}
+            </div>
+
+            <div class="col-sm-6">
+                {{ input("email", "Email", values.email, errors,
+                         type="email", autocomplete="email", maxlength=254) }}
+            </div>
+
+            <div class="col-sm-6">
+                {{ input("password", "Password", errors=errors, type="password",
+                         autocomplete="new-password", maxlength=128,
+                         hint="At least 8 characters.") }}
+            </div>
+
+            <div class="col-sm-6">
+                {{ input("confirmation", "Confirm password", errors=errors, type="password",
+                         autocomplete="new-password", maxlength=128) }}
+            </div>
+
+            <div class="col-12 d-grid mt-4">
+                <button type="submit" class="btn btn-brand">Create account</button>
+            </div>
+        </form>
+
+        <p class="text-center mt-4 mb-0">
+            Already have an account?
+            <a href="{{ url_for('auth.login') }}" class="text-link">Log in</a>
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}

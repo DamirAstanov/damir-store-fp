@@ -20,3 +20,6 @@ class Config:
     TESTING = False
     # Safe default; enable locally with `flask run --debug`.
     DEBUG = False
+    # The browser does not send the session cookie with forms submitted
+    # from other sites. This is a second line of defence against CSRF.
+    SESSION_COOKIE_SAMESITE = "Lax"
