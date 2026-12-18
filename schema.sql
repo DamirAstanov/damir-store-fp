@@ -67,6 +67,8 @@ CREATE TABLE products (
     stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
     is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    pet_type TEXT NOT NULL DEFAULT 'both'
+        CHECK (pet_type IN ('dog', 'cat', 'both')),
     FOREIGN KEY (category_id) REFERENCES categories(id)
 ) STRICT;
 

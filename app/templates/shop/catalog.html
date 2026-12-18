@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block title %}Catalog{% endblock %}
+
+{% block main %}
+{% set pets = [
+    ('dog', 'Dogs', 'images/dogs.jpg', dog_categories),
+    ('cat', 'Cats', 'images/cats.jpg', cat_categories)
+] %}
+
+<section class="container shop-section">
+    <div class="section-heading">
+        <div>
+            <h1>Shop by pet</h1>
+            <p class="section-description">Find everything your best friend needs.</p>
+        </div>
+    </div>
+
+    <div class="pet-tabs nav" role="tablist" aria-label="Shop by pet">
+        {% for pet_type, title, image, categories in pets %}
+            <button type="button" role="tab" id="tab-{{ pet_type }}"
+                    class="pet-selector nav-link {% if loop.first %}active{% endif %}"
+                    data-bs-toggle="tab" data-bs-target="#categories-{{ pet_type }}"
+                    aria-controls="categories-{{ pet_type }}"
+                    aria-selected="{{ 'true' if loop.first else 'false' }}">
+                <img src="{{ url_for('static', filename=image) }}" alt="">
+                <span>{{ title }}</span>
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+            </button>
+        {% endfor %}
+    </div>
+
+    <div class="tab-content">
+        {% for pet_type, title, image, categories in pets %}
+            <div class="tab-pane {% if loop.first %}active{% endif %}" role="tabpanel"
+                 id="categories-{{ pet_type }}" aria-labelledby="tab-{{ pet_type }}">
+                <h2>Shop for {{ title|lower }}</h2>
+                {% if categories %}
+                    <div class="category-grid">
+                        {% for category in categories %}
+                            {% include "components/category_card.html" %}
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-secondary">No categories available at the moment.</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

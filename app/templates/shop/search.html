@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block title %}Search{% endblock %}
+
+{% block main %}
+
+<section class="container py-5">
+
+    <h1 class="display-5 fw-bold mb-3">
+        Search results
+    </h1>
+
+    <p class="text-secondary mb-4">
+        {{ products|length }} results for "{{ query }}"
+    </p>
+
+    {% if products %}
+
+        <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4">
+
+            {% for product in products %}
+
+                <div class="col">
+                    {% include "components/product_card.html" %}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>No products found.</p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
