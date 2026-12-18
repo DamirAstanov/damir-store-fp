@@ -1,12 +1,13 @@
 """Product catalog, category and product page routes."""
-from flask import Blueprint, abort, render_template
+from flask import Blueprint, abort, render_template, request
 from app.repositories.catalog import (
     get_random_products,
     get_categories,
     get_category,
     get_products_by_category,
     get_product_by_id,
-    get_product_images
+    get_product_images,
+    search_products
 )
 
 bp = Blueprint("catalog", __name__)
@@ -72,4 +73,16 @@ def product(product_id):
         "shop/product.html",
         product=product,
         images=images
+    )
+
+@bp.get("/search")
+def search():
+    query = request.args.get("q", "").strip()
+
+    products = search_products(query) if query else []
+
+    return render_template(
+        "shop/search.html",
+        products=products,
+        query=query
     )

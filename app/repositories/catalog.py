@@ -129,3 +129,31 @@ def get_product_images(product_id):
         """,
         (product_id,)
     ).fetchall()
+
+def search_products(query):
+    db = get_db()
+
+    return db.execute(
+        """
+        SELECT
+            p.id,
+            p.name,
+            p.price,
+            c.name AS category_name,
+            (
+                SELECT image_url
+                FROM product_images
+                WHERE product_id = p.id
+                ORDER BY position
+                LIMIT 1
+            ) AS image_url
+        FROM products AS p
+        JOIN categories AS c
+            ON p.category_id = c.id
+        WHERE p.name LIKE ?
+            AND p.is_active = 1
+            AND c.is_active = 1
+        ORDER BY p.name
+        """,
+        (f"%{query}%",)
+    ).fetchall()
