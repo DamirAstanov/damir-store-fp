@@ -4,7 +4,9 @@ from app.repositories.catalog import (
     get_random_products,
     get_categories,
     get_category,
-    get_products_by_category
+    get_products_by_category,
+    get_product_by_id,
+    get_product_images
 )
 
 bp = Blueprint("catalog", __name__)
@@ -55,4 +57,19 @@ def category(pet_type, category_id):
         category=category,
         products=products,
         pet_type=pet_type
+    )
+
+@bp.get("/products/<int:product_id>")
+def product(product_id):
+    product = get_product_by_id(product_id)
+
+    if product is None:
+        abort(404)
+
+    images = get_product_images(product_id)
+
+    return render_template(
+        "shop/product.html",
+        product=product,
+        images=images
     )

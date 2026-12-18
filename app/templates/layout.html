@@ -270,10 +270,23 @@
 
             <hr class="my-4">
 
-            <!-- Payment -->
-            <div class="d-flex justify-content-between align-items-center">
+            <div class="payment-methods">
+                <span class="small">Payment methods</span>
 
-                <span class="small">Payment method</span>
+                <!-- Unmodified logos by Datatrans, https://github.com/datatrans/payment-logos
+                     CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ -->
+                <div class="payment-logos">
+                    {% for icon, label in [
+                        ('visa', 'Visa'),
+                        ('mastercard', 'Mastercard'),
+                        ('maestro', 'Maestro'),
+                        ('apple-pay', 'Apple Pay'),
+                        ('google-pay', 'Google Pay')
+                    ] %}
+                        <img src="{{ url_for('static', filename='images/payments/' ~ icon ~ '.svg') }}"
+                             alt="{{ label }}" width="54" height="36" loading="lazy">
+                    {% endfor %}
+                </div>
 
                 <a href="/wallet" class="wallet-link">
                     <i class="bi bi-wallet2 me-1"></i>

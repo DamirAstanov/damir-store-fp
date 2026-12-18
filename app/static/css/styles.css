@@ -267,6 +267,37 @@ h2 {
     outline-color: white;
 }
 
+.payment-methods {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 1rem;
+}
+
+.payment-logos {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 54px));
+    gap: .5rem;
+}
+
+.payment-logos img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    background: white;
+}
+
+@media (max-width: 767.98px) {
+    .payment-methods {
+        grid-template-columns: 1fr auto;
+    }
+
+    .payment-logos {
+        grid-area: 2 / 1 / 3 / -1;
+        justify-content: space-between;
+    }
+}
+
 /* Home */
 .hero-section {
     position: relative;
@@ -746,4 +777,12 @@ p.hero-label {
     .category-card:hover img {
         transform: none;
     }
+}
+
+/* Product details */
+
+.product-detail-image {
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: #FFFFFF;
 }

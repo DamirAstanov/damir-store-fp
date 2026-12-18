@@ -90,3 +90,42 @@ def get_products_by_category(category_id, pet_type):
         """,
         (category_id, pet_type)
     ).fetchall()
+
+def get_product_by_id(product_id):
+    db = get_db()
+
+    return db.execute(
+        """
+        SELECT
+            p.id,
+            p.name,
+            p.description,
+            p.price,
+            p.stock,
+            p.pet_type,
+            c.name AS category_name
+        FROM products AS p
+        JOIN categories AS c
+            ON p.category_id = c.id
+        WHERE p.id = ?
+            AND p.is_active = 1
+            AND c.is_active = 1
+        """,
+        (product_id,)
+    ).fetchone()
+
+def get_product_images(product_id):
+    db = get_db()
+
+    return db.execute(
+        """
+        SELECT
+            image_url,
+            alt_text,
+            position
+        FROM product_images
+        WHERE product_id = ?
+        ORDER BY position
+        """,
+        (product_id,)
+    ).fetchall()
