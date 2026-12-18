@@ -3,121 +3,49 @@
 {% block title %}Catalog{% endblock %}
 
 {% block main %}
+{% set pets = [
+    ('dog', 'Dogs', 'images/dogs.jpg', dog_categories),
+    ('cat', 'Cats', 'images/cats.jpg', cat_categories)
+] %}
 
-<section class="container py-5">
-
-    <!-- Page heading -->
-    <div class="text-center mb-5">
-
-        <h1 class="display-4 fw-bold">
-            Shop by pet
-        </h1>
-
-        <p class="lead text-secondary">
-            Find everything your best friend needs.
-        </p>
-
+<section class="container shop-section">
+    <div class="section-heading">
+        <div>
+            <h1>Shop by pet</h1>
+            <p class="section-description">Find everything your best friend needs.</p>
+        </div>
     </div>
 
+    <div class="pet-tabs nav" role="tablist" aria-label="Shop by pet">
+        {% for pet_type, title, image, categories in pets %}
+            <button type="button" role="tab" id="tab-{{ pet_type }}"
+                    class="pet-selector nav-link {% if loop.first %}active{% endif %}"
+                    data-bs-toggle="tab" data-bs-target="#categories-{{ pet_type }}"
+                    aria-controls="categories-{{ pet_type }}"
+                    aria-selected="{{ 'true' if loop.first else 'false' }}">
+                <img src="{{ url_for('static', filename=image) }}" alt="">
+                <span>{{ title }}</span>
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+            </button>
+        {% endfor %}
+    </div>
 
-    <!-- Animal selection -->
-    <div class="row row-cols-2 g-3 g-lg-4 mb-4">
-
-        {% for pet_type, title, image in [
-            ("dog", "Dogs", "images/dogs.jpg"),
-            ("cat", "Cats", "images/cats.jpg")
-        ] %}
-
-            <div class="col">
-
-                <button type="button"
-                        class="pet-selector w-100 p-0 text-start rounded-4 overflow-hidden"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#categories-{{ pet_type }}"
-                        aria-controls="categories-{{ pet_type }}"
-                        aria-expanded="false">
-
-                    <img src="{{ url_for('static', filename=image) }}"
-                         class="pet-image w-100"
-                         alt="{{ title }}">
-
-                    <div class="d-flex justify-content-between align-items-center p-3 p-md-4">
-
-                        <div>
-
-                            <h2 class="h3 fw-bold mb-1">
-                                {{ title }}
-                            </h2>
-
-                            <span class="small d-none d-md-inline">
-                                Explore our categories
-                            </span>
-
-                        </div>
-
-                        <i class="bi bi-chevron-down fs-4 pet-chevron"></i>
-
+    <div class="tab-content">
+        {% for pet_type, title, image, categories in pets %}
+            <div class="tab-pane {% if loop.first %}active{% endif %}" role="tabpanel"
+                 id="categories-{{ pet_type }}" aria-labelledby="tab-{{ pet_type }}">
+                <h2>Shop for {{ title|lower }}</h2>
+                {% if categories %}
+                    <div class="category-grid">
+                        {% for category in categories %}
+                            {% include "components/category_card.html" %}
+                        {% endfor %}
                     </div>
-
-                </button>
-
+                {% else %}
+                    <p class="text-secondary">No categories available at the moment.</p>
+                {% endif %}
             </div>
-
         {% endfor %}
-
     </div>
-
-
-    <!-- Dynamic categories -->
-    <div id="pet-categories">
-
-        {% for pet_type, title, categories in [
-            ("dog", "Shop for dogs", dog_categories),
-            ("cat", "Shop for cats", cat_categories)
-        ] %}
-
-            <div class="collapse"
-                 id="categories-{{ pet_type }}"
-                 data-bs-parent="#pet-categories">
-
-                <div class="pt-4">
-
-                    <h2 class="display-6 fw-bold mb-4">
-                        {{ title }}
-                    </h2>
-
-                    {% if categories %}
-
-                        <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4">
-
-                            {% for category in categories %}
-
-                                <div class="col">
-
-                                    {% include "components/category_card.html" %}
-
-                                </div>
-
-                            {% endfor %}
-
-                        </div>
-
-                    {% else %}
-
-                        <p class="text-secondary">
-                            No categories available at the moment.
-                        </p>
-
-                    {% endif %}
-
-                </div>
-
-            </div>
-
-        {% endfor %}
-
-    </div>
-
 </section>
-
 {% endblock %}

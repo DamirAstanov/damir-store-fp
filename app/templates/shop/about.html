@@ -6,7 +6,7 @@
 
 <!-- Introduction -->
 <section class="about-hero py-5">
-    <div class="container text-center py-5">
+    <div class="container text-center py-4">
 
         <p class="text-uppercase small fw-semibold hero-label">
             Our story
@@ -27,7 +27,7 @@
 
 <!-- About the store -->
 <section class="container py-5">
-    <div class="col-lg-8 mx-auto">
+    <div class="about-intro mx-auto">
 
         <h2 class="display-6 fw-bold mb-4">
             Who we are
@@ -150,7 +150,7 @@
 
 
 <!-- Call to action -->
-<section class="container text-center py-5">
+<section class="container text-center py-4">
 
     <h2 class="display-6 fw-bold mb-3">
         Find something your pet will love.
@@ -160,7 +160,7 @@
         Because happy pets make for a happy life.
     </p>
 
-    <a href="/catalog" class="btn btn-brand btn-lg px-4">
+    <a href="{{ url_for('catalog.catalog') }}" class="btn btn-brand btn-lg px-4">
         Explore our catalog
         <i class="bi bi-arrow-right ms-2"></i>
     </a>

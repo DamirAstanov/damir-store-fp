@@ -1,50 +1,23 @@
-<article class="d-flex flex-column h-100">
-
-    <!-- Product image -->
-    <a href="/products/{{ product.id }}"
-       class="d-block overflow-hidden rounded-4">
-
+<article class="product-card">
+    <div class="card-photo">
         {% if product.image_url %}
-
             <img src="{{ url_for('static', filename=product.image_url) }}"
-                 class="product-image w-100"
-                 alt="{{ product.name }}"
-                 loading="lazy">
-
+                 alt="" loading="lazy">
         {% else %}
-
-            <div class="product-image bg-body-secondary d-flex align-items-center justify-content-center">
-                <i class="bi bi-image fs-1"></i>
-            </div>
-
+            <i class="bi bi-image fs-1" aria-hidden="true"></i>
         {% endif %}
-
-    </a>
-
-    <!-- Price -->
-    <p class="fs-4 fw-bold mt-3 mb-1">
-        ${{ "%.2f"|format(product.price / 100) }}
-    </p>
-
-    <!-- Product name -->
-    <a href="/products/{{ product.id }}"
-       class="product-name fw-medium mb-1">
-
-        {{ product.name }}
-
-    </a>
-
-    <!-- Category -->
-    <p class="text-secondary small mb-3">
-        {{ product.category_name }}
-    </p>
-
-    <!-- View product -->
-    <a href="/products/{{ product.id }}"
-       class="btn btn-brand w-100 mt-auto">
-
-        View product
-
-    </a>
-
+    </div>
+    <div class="product-info">
+        <p class="product-type">{{ product.category_name }}</p>
+        <h3 class="product-name">
+            <a class="stretched-link" href="/products/{{ product.id }}">{{ product.name }}</a>
+        </h3>
+        <div class="product-bottom">
+            <span class="product-price">${{ "%.2f"|format(product.price / 100) }}</span>
+            <span class="product-action" aria-hidden="true">
+                <span>View product</span>
+                <i class="bi bi-arrow-right"></i>
+            </span>
+        </div>
+    </div>
 </article>

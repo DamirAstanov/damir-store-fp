@@ -3,57 +3,40 @@
 {% block title %}{{ category.name }}{% endblock %}
 
 {% block main %}
+{% set pet_name = "Dogs" if pet_type == "dog" else "Cats" %}
+{% set pet_url = url_for('catalog.catalog', _anchor=pet_type) %}
 
-<section class="container py-5">
-    
-    <!-- Category heading -->
-    <div class="mb-5">
+<section class="container shop-section {% if products|length <= 2 %}short-list{% endif %}">
+    <nav class="category-path" aria-label="Breadcrumb">
+        <a href="{{ url_for('catalog.catalog') }}">Catalog</a>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        <a href="{{ pet_url }}">{{ pet_name }}</a>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        <span aria-current="page">{{ category.name }}</span>
+    </nav>
 
-        <p class="text-secondary mb-1">
-            {{ "Dogs" if pet_type == "dog" else "Cats" }}
-        </p>
-
-        <h1 class="display-4 fw-bold">
-            {{ category.name }}
-        </h1>
-
-        {% if category.description %}
-            <p class="lead text-secondary">
-                {{ category.description }}
-            </p>
-        {% endif %}
-
-        <p class="text-secondary">
-            {{ products|length }} products
-        </p>
-
+    <div class="section-heading">
+        <div>
+            <h1>{{ category.name }}</h1>
+            {% if category.description %}
+                <p class="section-description">{{ category.description }}</p>
+            {% endif %}
+        </div>
+        <span class="product-count">
+            {{ products|length }} {{ 'product' if products|length == 1 else 'products' }}
+        </span>
     </div>
 
-    <!-- Products -->
     {% if products %}
-
-        <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4">
-
+        <h2 class="visually-hidden">Products</h2>
+        <div class="product-grid">
             {% for product in products %}
-
-                <div class="col">
-
-                    {% include "components/product_card.html" %}
-
-                </div>
-
+                {% include "components/product_card.html" %}
             {% endfor %}
-
         </div>
-
     {% else %}
-
-        <p class="text-secondary">
-            No products available in this category.
-        </p>
-
+        <p class="text-secondary">No products available in this category.</p>
+        <a class="btn btn-outline-brand" href="{{ pet_url }}">Shop for {{ pet_name|lower }}</a>
     {% endif %}
-
 </section>
-
 {% endblock %}
