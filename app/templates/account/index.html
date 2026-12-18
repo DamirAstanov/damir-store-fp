@@ -60,7 +60,10 @@
                     <i class="bi bi-wallet2 me-1" aria-hidden="true"></i> DamirBank
                 </p>
                 <p class="balance-amount mb-1">{{ customer.balance|cents }}</p>
-                <p class="text-secondary small mb-0">Current balance</p>
+                <p class="text-secondary small mb-3">Current balance</p>
+                <a href="{{ url_for('wallet.index') }}" class="text-link">
+                    Top up and history <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
             </div>
 
             <!-- Addresses -->

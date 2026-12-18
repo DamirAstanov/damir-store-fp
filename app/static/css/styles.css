@@ -942,3 +942,53 @@ p.hero-label {
     height: 36px;
     font-size: 1rem;
 }
+
+/* DamirBank */
+
+.quick-amounts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .5rem;
+}
+
+.quick-amounts .btn {
+    --bs-btn-padding-x: .5rem;
+}
+
+.transaction-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding-block: .875rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.transaction-row:last-child {
+    border-bottom: 0;
+}
+
+.transaction-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    color: var(--brand-hover);
+    background: var(--brand-secondary);
+    border-radius: 50%;
+}
+
+.transaction-amount {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.transaction-amount.is-positive {
+    color: var(--bs-success);
+}
+
+@media (max-width: 575.98px) {
+    .quick-amounts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

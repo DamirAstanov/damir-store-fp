@@ -68,7 +68,7 @@
             </a>
 
             <div class="nav-actions">
-                <a href="/wallet" class="wallet-link d-none d-lg-inline-flex">
+                <a href="{{ url_for('wallet.index') }}" class="wallet-link d-none d-lg-inline-flex">
                     <i class="bi bi-wallet2" aria-hidden="true"></i> DamirBank
                 </a>
 
@@ -167,7 +167,7 @@
                     My Orders
                 </a>
 
-                <a href="/wallet" class="btn btn-brand mt-2">
+                <a href="{{ url_for('wallet.index') }}" class="btn btn-brand mt-2">
                     <i class="bi bi-wallet2 me-2"></i>
                     DamirBank
                 </a>
@@ -342,7 +342,7 @@
                     <nav class="d-flex flex-column gap-2 small">
                         <a href="{{ url_for('account.index') }}">My Account</a>
                         <a href="/orders">My Orders</a>
-                        <a href="/wallet">DamirBank</a>
+                        <a href="{{ url_for('wallet.index') }}">DamirBank</a>
 
                         <button type="button"
                                 class="btn p-0 text-reset text-start small"
@@ -376,7 +376,7 @@
                     {% endfor %}
                 </div>
 
-                <a href="/wallet" class="wallet-link">
+                <a href="{{ url_for('wallet.index') }}" class="wallet-link">
                     <i class="bi bi-wallet2 me-1"></i>
                     DamirBank
                 </a>

@@ -1,0 +1,117 @@
+{% extends "layout.html" %}
+{% from "components/forms.html" import csrf_field %}
+
+{% block title %}DamirBank{% endblock %}
+
+{% block main %}
+{% set transaction_labels = {
+    "deposit": ("Top-up", "bi-plus-circle"),
+    "purchase": ("Purchase", "bi-bag"),
+    "refund": ("Refund", "bi-arrow-counterclockwise"),
+} %}
+
+<section class="container shop-section">
+
+    <nav class="category-path" aria-label="Breadcrumb">
+        <a href="{{ url_for('account.index') }}">My account</a>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        <span aria-current="page">DamirBank</span>
+    </nav>
+
+    <div class="section-heading">
+        <div>
+            <h1>DamirBank</h1>
+            <p class="section-description">
+                Your virtual wallet for DamirStore. No real money is used.
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-4 align-items-start">
+
+        <div class="col-lg-5 d-grid gap-4">
+
+            <!-- Balance -->
+            <div class="form-card balance-card">
+                <p class="eyebrow mb-2">
+                    <i class="bi bi-wallet2 me-1" aria-hidden="true"></i> Current balance
+                </p>
+                <p class="balance-amount mb-0">{{ wallet.balance|cents }}</p>
+            </div>
+
+            <!-- Top-up -->
+            <div class="form-card">
+                <h2 class="h4 mb-3">Top up</h2>
+
+                <form action="{{ url_for('wallet.deposit') }}" method="POST">
+                    {{ csrf_field() }}
+
+                    <p class="small text-secondary mb-2">Choose an amount</p>
+                    <div class="quick-amounts mb-4">
+                        {% for amount in quick_amounts %}
+                            <button type="submit" name="amount" value="{{ amount // 100 }}"
+                                    class="btn btn-outline-brand">
+                                {{ amount|cents }}
+                            </button>
+                        {% endfor %}
+                    </div>
+                </form>
+
+                <form action="{{ url_for('wallet.deposit') }}" method="POST">
+                    {{ csrf_field() }}
+
+                    <label for="amount" class="form-label fw-medium">Or enter an amount</label>
+                    <div class="input-group has-validation">
+                        <span class="input-group-text">$</span>
+                        <input type="text" id="amount" name="amount" inputmode="decimal"
+                               value="{{ amount_text }}" placeholder="25.00" maxlength="12" required
+                               class="form-control{% if error %} is-invalid{% endif %}"
+                               aria-describedby="amount-note">
+                        <button type="submit" class="btn btn-brand">Top up</button>
+                        <div id="amount-note" class="{{ 'invalid-feedback' if error else 'form-text w-100' }}">
+                            {{ error or "From $1.00 to $1,000.00 per top-up." }}
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- History -->
+        <div class="col-lg-7">
+            <div class="form-card">
+                <h2 class="h4 mb-3">Transaction history</h2>
+
+                {% if wallet.transactions %}
+                    <ul class="list-unstyled mb-0">
+                        {% for transaction in wallet.transactions %}
+                            {% set label, icon = transaction_labels[transaction.type] %}
+                            <li class="transaction-row">
+                                <i class="bi {{ icon }} transaction-icon" aria-hidden="true"></i>
+                                <div>
+                                    <p class="fw-semibold mb-0">
+                                        {{ label }}{% if transaction.order_id %} · Order #{{ transaction.order_id }}{% endif %}
+                                    </p>
+                                    <p class="small text-secondary mb-0">{{ transaction.created_at|date }}</p>
+                                </div>
+                                <span class="transaction-amount {{ 'is-positive' if transaction.amount > 0 }}">
+                                    {{ "+" if transaction.amount > 0 else "−" }}{{ transaction.amount|abs|cents }}
+                                </span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-receipt display-6" aria-hidden="true"></i>
+                        <p class="fw-semibold mt-3 mb-1">No transactions yet.</p>
+                        <p class="text-secondary mb-0">Top up your balance to start.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
