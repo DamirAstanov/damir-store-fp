@@ -9,6 +9,7 @@ from app.helpers import check_csrf, csrf_token, format_cents, format_date
 
 from app.routes.account import bp as account_bp
 from app.routes.auth import bp as auth_bp
+from app.routes.cart import bp as cart_bp
 from app.routes.catalog import bp as catalog_bp
 
 def create_app(test_config=None):
@@ -37,5 +38,6 @@ def create_app(test_config=None):
     app.register_blueprint(catalog_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(account_bp)
+    app.register_blueprint(cart_bp)
 
     return app
